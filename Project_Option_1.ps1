@@ -25,3 +25,4 @@ $drives | Select-Object *, @{Name='Status'; Expression={ if ($_.PercentFree -gt 
 
 
 # Part C: Service monitoring
+Get-Service -Name 'wuauserv','eventLog','w32time','mpssvc' | Select-Object Name, Status
