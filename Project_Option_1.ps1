@@ -22,3 +22,6 @@ $ComputerReport
 $drives = Get-Volume | Where-Object DriveType -eq 'Fixed' | Select-Object DriveLetter, Size, SizeRemaining, @{Name='PercentFree'; Expression={$_.SizeRemaining / $_.Size * 100}}
  
 $drives | Select-Object *, @{Name='Status'; Expression={ if ($_.PercentFree -gt 25) {'Healthy'} elseif ($_.PercentFree -ge 10) {'Warning'} else {'Critical'} }}
+
+
+# Part C: Service monitoring
