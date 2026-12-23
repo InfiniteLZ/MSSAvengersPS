@@ -31,6 +31,7 @@ $drives | Select-Object *, @{Name='Status';
 
 
 # Part C: Service monitoring
-Get-Service -Name 'wuauserv','eventLog','w32time','mpssvc' | Select-Object Name, Status
+Get-Service -Name 'wuauserv','eventLog','w32time','mpssvc' | 
+    Select-Object Name, Status
 
 # Part D: Process monitoring
