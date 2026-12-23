@@ -35,3 +35,17 @@ Get-Service -Name 'wuauserv','eventLog','w32time','mpssvc' |
     Select-Object Name, Status
 
 # Part D: Process monitoring
+
+$Timestamp = Get-Date -Format "yyyy-MM-dd_HH-mm-ss"
+
+$ReportDir = "C:\Reports"
+
+if (-not (Test-Path -Path $ReportDir -PathType Container)) {New-Item -Path $ReportDir -ItemType Directory | Out-Null}
+
+$ComputerReport | Export-Csv -Path "C:\Reports\SystemInventory_Timestamp.csv" -NoTypeInformation -Encoding UTF8
+
+$drives | Export-Csv -Path "C:\Reports\PhysicalDiskInventory_Timestamp.csv" -NoTypeInformation -Encoding UTF8
+
+Get-CimInstance -ClassName Win32_Service | Select-Object Name, DisplayName, State, StartMode, StartName, PathName, Description | Export-Csv -Path "C:\Reports\ServiceInformation_Timestamp.csv" -NoTypeInformation
+
+
