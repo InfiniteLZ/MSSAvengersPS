@@ -1,4 +1,4 @@
-# Script made by Austin Hawkins
+# Script made by Austin Hawkins / Derrik Haseltine / Ana Hernandez / Jazzriana Martin
 
 # Part A: System inventory
 # Need to get the correct CIM objects for the report below:
@@ -46,6 +46,7 @@ $ComputerReport | Export-Csv -Path "C:\Reports\SystemInventory_Timestamp.csv" -N
 
 $drives | Export-Csv -Path "C:\Reports\PhysicalDiskInventory_Timestamp.csv" -NoTypeInformation -Encoding UTF8
 
-Get-CimInstance -ClassName Win32_Service | Select-Object Name, DisplayName, State, StartMode, StartName, PathName, Description | Export-Csv -Path "C:\Reports\ServiceInformation_Timestamp.csv" -NoTypeInformation
+Get-CimInstance -ClassName Win32_Service | Select-Object Name, DisplayName, State, StartMode, StartName, PathName, Description |
+    Export-Csv -Path "C:\Reports\ServiceInformation_Timestamp.csv" -NoTypeInformation
 
 
