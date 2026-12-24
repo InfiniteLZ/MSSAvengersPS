@@ -8,7 +8,7 @@ PowerShell scripts written by our Microsoft Software & Systems Academy (MSSA) co
 |---|---|
 | `PowerShell_Class_Project/Project_Option_1/Project_Option_1.ps1` | Reports system inventory, disk health and key service status, then saves the reports as CSV files |
 | `PowerShell_Class_Project/Project_Option_2/Project_Option_2.ps1` | Checks a new-employee CSV and shows any record with missing data in red |
-| `Mod1_Lab1.ps1` | Lab setup: static IP, OpenSSH server, and joining a server to the domain |
+| `Labs/Mod1_Lab1/Mod1_Lab1.ps1` | Lab setup: static IP, OpenSSH server, and joining a server to the domain |
 
 ## How to run
 
@@ -28,6 +28,18 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 ```
 
 > **Don't run `Mod1_Lab1.ps1` on your own PC.** It changes network settings, joins the `Contoso.com` lab domain and restarts the computer. It's only for the lab virtual machine.
+
+## Adding a lab
+
+Each lab gets its own folder in `Labs`, named after its module and lab number. The script inside has the same name:
+
+```
+Labs/
+└── Mod1_Lab1/
+    └── Mod1_Lab1.ps1
+```
+
+For example, Module 2, Lab 1 goes in `Labs/Mod2_Lab1/Mod2_Lab1.ps1`. Add a row for it to the Scripts table above.
 
 ## Example output
 
