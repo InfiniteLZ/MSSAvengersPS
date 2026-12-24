@@ -6,8 +6,8 @@ PowerShell scripts written by our Microsoft Software & Systems Academy (MSSA) co
 
 | Script | What it does |
 |---|---|
-| `Project_Option_1.ps1` | Reports system inventory, disk health and key service status, then saves the reports as CSV files |
-| `Project_Option_2/Project_Option_2.ps1` | Checks a new-employee CSV and shows any record with missing data in red |
+| `PowerShell_Class_Project/Project_Option_1/Project_Option_1.ps1` | Reports system inventory, disk health and key service status, then saves the reports as CSV files |
+| `PowerShell_Class_Project/Project_Option_2/Project_Option_2.ps1` | Checks a new-employee CSV and shows any record with missing data in red |
 | `Mod1_Lab1.ps1` | Lab setup: static IP, OpenSSH server, and joining a server to the domain |
 
 ## How to run
@@ -17,8 +17,8 @@ You need Windows with PowerShell 5.1 or later.
 ```powershell
 git clone https://github.com/InfiniteLZ/MSSAvengersPS.git
 cd MSSAvengersPS
-.\Project_Option_1.ps1
-.\Project_Option_2\Project_Option_2.ps1
+.\PowerShell_Class_Project\Project_Option_1\Project_Option_1.ps1
+.\PowerShell_Class_Project\Project_Option_2\Project_Option_2.ps1
 ```
 
 If Windows blocks the scripts, allow them for the current window only:
