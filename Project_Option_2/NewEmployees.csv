@@ -1,0 +1,14 @@
+FirstName,LastName,Department,JobTitle,Office,Manager,Username
+Randy,Wilson,IT,CEO,Dallas,,rwilson
+Austin,Smith,IT,System Administrator,San Antonio,rwilson,asmith
+Ana,Jones,Finance,HR Specialist,Dallas,cjules,ajones
+James,Brown,Finance,Financial Analyst,Dallas,ajones,jbrown
+Christian,Jules,Sales,Operations Administrator,Austin,rwilson,cjules
+Franck,Williams,Sales,Marketing Manager,San Antonio,cjules,fwilliams
+Derrik,Jones,IT,Security Manager,Dallas,rwilson,djones
+Brian,Rogers,Finance,Purchasing Agent,Dallas,cjules,brogers
+Mac,,Sales,Sales Analyst,San Antonio,rwilson,mtilson
+Daniel,Johnson,HR,Network Engineer,Dallas,rwilson,djohnson
+
+
+
