@@ -1,77 +1,49 @@
 # MSSAvengersPS
 
-PowerShell scripts written by our Microsoft Software & Systems Academy (MSSA) cohort to practice automating Windows administration.
+PowerShell labs and team projects from our Microsoft Software & Systems Academy (MSSA) cohort.
 
-## Scripts
+We're learning Windows Server and cloud administration, and this is where we practice automating it: setting up servers, managing Active Directory, checking system health and producing reports. We build in small teams, review each other's work through pull requests, and keep everything here so the whole cohort can learn from it.
 
-| Script | What it does |
+## What's inside
+
+| Folder | Contents |
 |---|---|
-| `PowerShell_Class_Project/Project_Option_1/Project_Option_1.ps1` | Reports system inventory, disk health and key service status, then saves the reports as CSV files |
-| `PowerShell_Class_Project/Project_Option_2/Project_Option_2.ps1` | Checks a new-employee CSV and shows any record with missing data in red |
-| `Labs/Mod1/Lab1.ps1` | Lab setup: static IP, OpenSSH server, and joining a server to the domain |
+| [`PowerShell_Class_Project`](PowerShell_Class_Project) | Team projects. Each team has its own folder, with one folder per project option |
+| [`Labs`](Labs) | Course labs, grouped by module |
 
-## How to run
+Browse the folders to see the current work. Teams often solve the same problem in different ways, so it's worth comparing them.
 
-You need Windows with PowerShell 5.1 or later.
+## Running a script
+
+**Read a script before you run it.** Many of these are written for lab virtual machines. They can change network settings, create user accounts, join a domain or restart the computer, so don't run them on your own PC or a work network unless you know what they do.
+
+You need Windows with PowerShell 5.1 or later. Some scripts also need administrator rights, the Active Directory module or the `Contoso.com` lab domain.
 
 ```powershell
 git clone https://github.com/InfiniteLZ/MSSAvengersPS.git
 cd MSSAvengersPS
-.\PowerShell_Class_Project\Project_Option_1\Project_Option_1.ps1
-.\PowerShell_Class_Project\Project_Option_2\Project_Option_2.ps1
 ```
 
-If Windows blocks the scripts, allow them for the current window only:
+Then go to the script's own folder before you run it, because some scripts look for their data files there:
+
+```powershell
+cd <folder>
+.\<script>.ps1
+```
+
+If Windows blocks the script, allow scripts for the current window only:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 ```
 
-> **Don't run `Labs/Mod1/Lab1.ps1` on your own PC.** It changes network settings, joins the `Contoso.com` lab domain and restarts the computer. It's only for the lab virtual machine.
+## Contributing
 
-## Adding a lab
+1. Create a branch for your change.
+2. Put your work in the right place:
+   - Labs: `Labs/Mod<number>/Lab<number>.ps1`
+   - Projects: `PowerShell_Class_Project/Team_<number>/<project name>/`
+3. Start each script with a comment that says what it does, who wrote it and what it needs to run.
+4. Open a pull request and ask a teammate to review it.
 
-Each module gets its own folder in `Labs`, with one script per lab:
-
-```
-Labs/
-└── Mod1/
-    └── Lab1.ps1
-```
-
-For example, Module 2, Lab 1 goes in `Labs/Mod2/Lab1.ps1`. Add a row for it to the Scripts table above.
-
-## Example output
-
-`Project_Option_1.ps1`, with example values:
-
-```
-ComputerName  : EXAMPLE-PC
-OSName        : Microsoft Windows 11 Pro
-TotalMem      : 15.87 GB
-AvailMem      : 8.7 GB
-Uptime        : 3 Day(s)
-ProcName      : Example CPU
-ProcCoreCount : 8 Core(s)
-```
-
-Each run saves three files in `C:\Reports`, with the date and time in the name so older reports are kept:
-
-- `SystemInventory_<date>_<time>.csv`
-- `PhysicalDiskInventory_<date>_<time>.csv`
-- `ServiceInformation_<date>_<time>.csv`
-
-Disk status: more than 25% free is **Healthy**, 10-25% is **Warning**, and less than 10% is **Critical**.
-
-## Who did what
-
-| Part | Original author |
-|---|---|
-| Option 1, Part A: system inventory | Austin Hawkins |
-| Option 1, Part B: disk analysis | Ana Hernandez |
-| Option 1, Part C: service monitoring | Derrik Haseltine |
-| Option 1, Part D: report export | franckygaelo |
-| Option 2: missing data check | Mac Chambers |
-| Module 1 lab script | Austin Hawkins |
-
-The employee names in the sample CSV are made up.
+If a project needs more explanation, add a `README.md` to its own folder. Use made-up names and data, and never commit real passwords or personal information, because this repo is public.
