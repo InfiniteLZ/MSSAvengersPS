@@ -42,9 +42,9 @@ foreach ($Employee in $Employees) {
     }
 
     switch ($Employee.Department) {
-        "IT" { $OUPath = "OU=IT,DC=contoso,DC=com" }
-        "Finance" { $OUPath = "OU=Finance,DC=contoso,DC=com" }
-        "Sales" { $OUPath = "OU=Sales,DC=contoso,DC=com" }
+        "IT" { $OUPath = "OU=IT,DC=contoso,DC=local" }
+        "Finance" { $OUPath = "OU=Finance,DC=contoso,DC=local" }
+        "Sales" { $OUPath = "OU=Sales,DC=contoso,DC=local" }
         default { $OUPath = $null }
     }
   if ( -not $OUPath ) {
@@ -54,7 +54,7 @@ foreach ($Employee in $Employees) {
     }
 
     $DisplayName = "$($Employee.FirstName) $($Employee.LastName)"
-    $UPN = "$($Employee.Username)@contoso.com"
+    $UPN = "$($Employee.Username)@contoso.local"
 
     $UserDetails = @{
         Department            = $Employee.Department
