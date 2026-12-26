@@ -72,6 +72,12 @@ foreach ($Employee in $Employees) {
         Path                  = $OUPath
     }
 
-    New-ADUser @UserDetails
-    Write-Host "CREATED: $($Employee.Username)"
+     try {
+        New-ADUser @UserDetails -ErrorAction Stop
+        Write-Host "CREATED: $($Employee.Username)"
+    }
+    catch {
+        Write-Host "FAILED: $($Employee.Username) was not created"
+        Add-Content -Path $LogPath -Value "FAILED: $($Employee.UserName) was not created"
+    }
 }
