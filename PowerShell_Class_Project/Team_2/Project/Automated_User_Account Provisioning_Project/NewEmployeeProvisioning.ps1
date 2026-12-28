@@ -1,5 +1,5 @@
 #create a variable for the path to the csv file and error log path
-$csvPath = "C:\Users\macde\OneDrive\Desktop\MSSA Background\MSSAvengersPS\Team 2\NewEmployees.csv"
+$csvPath = "C:\Users\macde\OneDrive\Desktop\MSSA Background\MSSAvengersPS\PowerShell_Class_Project\Team_2\Project\Automated_User_Account Provisioning_Project\NewEmployees.csv"
 $errorLog = Join-Path (Split-Path $csvPath) "NewEmployeesErrorLog.log"
 
 #verify if the CSV file exist
@@ -28,9 +28,11 @@ if ($missingColumns) {
 foreach ($employee in $csvData) {
     if ([string]::IsNullOrWhiteSpace($employee.FirstName) -or
         [string]::IsNullOrWhiteSpace($employee.Lastname)) {
-        Write-Host "Rejected '$($employee.Username)' : Missing first or last name" -ForegroundColor Red
+        Write-Host "Rejected '$($employee.Username)': Missing first or last name" -ForegroundColor Red
         Add-Content -Path $errorLog -Value "$(Get-Date) Rejected '$($employee.Username)' : Missing first or last name"
+        continue
         }
-        #
+
+        #show the approved employee record in green text
         Write-Host "Approved: $($employee.FirstName) $($employee.Lastname)" -ForegroundColor Green
     }
