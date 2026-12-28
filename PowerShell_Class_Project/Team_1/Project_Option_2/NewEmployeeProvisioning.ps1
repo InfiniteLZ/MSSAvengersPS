@@ -1,5 +1,5 @@
- $CsvPath = ".\NewEmployees.csv"
-$LogPath = ".\ErrorLog.txt"
+$CsvPath = Join-Path -Path $PSScriptRoot -ChildPath "NewEmployees.csv"
+$LogPath = Join-Path -Path $PSScriptRoot -ChildPath "ErrorLog.txt"
 
 if ( -not ( Test-Path -Path $CsvPath) ) {
     Write-Host "ERROR: CSV file not found at $CsvPath"
