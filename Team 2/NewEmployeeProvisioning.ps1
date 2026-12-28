@@ -1,11 +1,11 @@
 #create a variable for the path to the csv file and error log path
-$csvPath = "C:\Users\macde\OneDrive\Desktop\MSSA Background\MSSAvengersPS\Project_Option_2\NewEmployeesError.csv"
+$csvPath = "C:\Users\macde\OneDrive\Desktop\MSSA Background\MSSAvengersPS\Team 2\NewEmployees.csv"
 $errorLog = Join-Path (Split-Path $csvPath) "NewEmployeesErrorLog.log"
 
 #verify if the CSV file exist
 if (-not (Test-Path $csvPath)) {
     Write-Host "CSV file not found: $csvPath" -ForegroundColor Red
-    Add-Content -Path $errorLog -Value "Csv file not found: $csvPath"
+    Add-Content -Path $errorLog -Value "$(Get-Date) CSV file not found: $csvPath"
 }
 
 $csvData = Import-Csv -Path $csvPath
