@@ -13,6 +13,7 @@ $proc = Get-CimInstance -ClassName CIM_Processor
 $ComputerReport = [PSCustomObject]@{
     ComputerName = $os.CSName
     OSName = $os.Caption
+    OSVersion = $os.Version
     # TotalPhysicalMemory is in bytes, so divide by 1GB
     TotalMem = "$([math]::Round($cs.TotalPhysicalMemory / 1GB, 2)) GB"
     # FreePhysicalMemory is in kilobytes, so dividing by 1MB (1024 * 1024) gives GB
