@@ -1,0 +1,22 @@
+Hi team! The Option 2 user provisioning script is in our repo, in PowerShell_Class_Project/Team_1/Project_Option_2. It reads new employees from a CSV, checks each one, and creates their AD accounts.
+
+Files:
+- NewEmployeeProvisioning.ps1
+- NewEmployees.csv
+
+To try it in your own VM or the class lab:
+1. On your domain controller, create a folder named C:\Scripts and put both files in it. You can use a different folder and update the script to fit your setup.
+2. Check your domain by running: (Get-ADDomain).DNSRoot
+   The script uses contoso.local. If yours is different, update the three OU lines in the switch and the $UPN line.
+3. Create the IT, Finance, and Sales OUs if you don't have them. Run this once for each name, and change the DC parts to match your domain:
+   New-ADOrganizationalUnit -Name "IT" -Path "DC=contoso,DC=local"
+4. Open PowerShell as administrator and run:
+   cd C:\Scripts
+   .\NewEmployeeProvisioning.ps1
+5. Enter a strong temporary password when it asks.
+
+On the first run, you should see 8 accounts created and 2 rejected. The rejections are on purpose: one person has no last name, and one is in an unapproved department. If you run it again, everyone is rejected because the usernames already exist.
+
+It worked in my VM. I've since added error handling for failed accounts, which I haven't tested yet.
+
+Please only run it in a lab or VM.
