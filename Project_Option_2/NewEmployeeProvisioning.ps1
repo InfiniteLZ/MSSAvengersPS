@@ -28,7 +28,7 @@ if ($missingColumns) {
 foreach ($employee in $csvData) {
     if ([string]::IsNullOrWhiteSpace($employee.FirstName) -or
         [string]::IsNullOrWhiteSpace($employee.Lastname)) {
-        Write-Host "Rejected '$employee.Username' : Missing first or last name" -ForegroundColor Red
+        Write-Host "Rejected '$($employee.Username)' : Missing first or last name" -ForegroundColor Red
         Add-Content -Path $errorLog -Value "$(Get-Date) Rejected '$($employee.Username)' : Missing first or last name"
         }
         #
