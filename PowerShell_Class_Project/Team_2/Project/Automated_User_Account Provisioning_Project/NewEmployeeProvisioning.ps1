@@ -20,8 +20,8 @@ $actualColumns = $csvData[0].PSObject.Properties.Name
 $missingColumns = $requiredColumns | Where-Object { $_ -notin $actualColumns }
 
 if ($missingColumns) {
-    Write-Host "Missing columns: $($missingColumns -join ', ')" -ForegroundColor Red
-    Add-Content -Path $errorLog -Value "$(Get-Date) Missing columns: $($missingColumns -join ', ')"
+    Write-Host "Missing columns: $($missingColumns)" -ForegroundColor Red
+    Add-Content -Path $errorLog -Value "$(Get-Date) Missing columns: $($missingColumns)"
 }
 
 #connect to Active Directory and get the temporary password
@@ -57,10 +57,10 @@ foreach ($employee in $csvData) {
 
     #Exercise D: use the department to choose the OU
     switch ($employee.Department) {
-        'IT'      { $ou = 'OU=IT' }
+        'IT' { $ou = 'OU=IT' }
         'Finance' { $ou = 'OU=Finance' }
-        'Sales'   { $ou = 'OU=Sales' }
-        default   { $ou = $null }
+        'Sales' { $ou = 'OU=Sales' }
+        default { $ou = $null }
     }
 
     if (-not $ou) {
@@ -75,19 +75,19 @@ foreach ($employee in $csvData) {
 
     #collect the account settings
     $newUser = @{
-        Name                  = $displayName
-        GivenName             = $employee.FirstName
-        Surname               = $employee.LastName
-        DisplayName           = $displayName
-        SamAccountName        = $username
-        UserPrincipalName     = $upn
-        Department            = $employee.Department
-        Title                 = $employee.JobTitle
-        Office                = $employee.Office
-        Path                  = $ouPath
-        AccountPassword       = $password
+        Name = $displayName
+        GivenName = $employee.FirstName
+        Surname = $employee.LastName
+        DisplayName = $displayName
+        SamAccountName = $username
+        UserPrincipalName = $upn
+        Department = $employee.Department
+        Title = $employee.JobTitle
+        Office = $employee.Office
+        Path = $ouPath
+        AccountPassword = $password
         ChangePasswordAtLogon = $true
-        Enabled               = $true
+        Enabled = $true
     }
 
     #create the account
