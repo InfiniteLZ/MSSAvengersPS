@@ -1,4 +1,4 @@
-# Script made by Austin Hawkins / Derrik Haseltine / Ana Hernandez / Jazzriana Martin
+# Script made by Austin Hawkins / Derrik Haseltine / Ana Hernandez / Jazzriana Martin /Franck Djeumi
 #
 # Shows a system inventory, disk health and key service status,
 # then saves the inventory, disk and full service list as CSV files in C:\Reports.
