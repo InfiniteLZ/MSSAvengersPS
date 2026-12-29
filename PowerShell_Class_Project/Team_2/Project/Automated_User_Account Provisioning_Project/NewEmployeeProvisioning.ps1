@@ -74,6 +74,7 @@ foreach ($employee in $csvData) {
     $upn = "$username@$($domain.DNSRoot)"
 
     #collect the account settings
+    $ouPath = "ou,$(domain.DistinguishedName)"
     $newUser = @{
         Name = $displayName
         GivenName = $employee.FirstName
