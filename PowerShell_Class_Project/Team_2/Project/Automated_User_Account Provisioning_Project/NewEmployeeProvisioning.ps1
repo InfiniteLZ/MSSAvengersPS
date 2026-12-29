@@ -55,7 +55,7 @@ foreach ($employee in $csvData) {
         continue
     }
 
-    #Exercise D: use the department to choose the OU
+    #use the department to choose the OU
     switch ($employee.Department) {
         'IT' { $ou = 'OU=IT' }
         'Finance' { $ou = 'OU=Finance' }
@@ -69,7 +69,7 @@ foreach ($employee in $csvData) {
         continue
     }
 
-    #Exercise C: generate the display name and user principal name
+    #generate the display name and user principal name
     $displayName = "$($employee.FirstName) $($employee.LastName)"
     $upn = "$username@$($domain.DNSRoot)"
 
