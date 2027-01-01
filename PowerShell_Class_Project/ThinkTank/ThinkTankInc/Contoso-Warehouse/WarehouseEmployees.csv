@@ -1,0 +1,16 @@
+FirstName,LastName,Department,JobTitle,Office,Manager,Username
+Robert,Ellis,Owner,Owner,Warehouse 1,,rellis
+Karen,Mitchell,Office Manager,Office Manager,Warehouse 1,rellis,kmitchell
+Priya,Shah,Inventory Control,Inventory Manager,Warehouse 1,rellis,pshah
+Daniel,Brooks,Inventory Control,Inventory Specialist,Warehouse 1,pshah,dbrooks
+Luis,Ortega,Inventory Control,Inventory Specialist,Warehouse 1,pshah,lortega
+Emily,Carter,Warehouse Floor,Floor Lead,Warehouse 1,pshah,ecarter
+Marcus,Hill,Warehouse Floor,Forklift Operator,Warehouse 1,ecarter,mhill
+Nina,Alvarez,Warehouse Floor,Forklift Operator,Warehouse 1,ecarter,nalvarez
+Trevor,Walsh,Warehouse Floor,Order Picker,Warehouse 1,ecarter,twalsh
+Hannah,Price,Warehouse Floor,Order Picker,Warehouse 1,ecarter,hprice
+Victor,Nguyen,Warehouse Floor,Packer,Warehouse 1,ecarter,vnguyen
+Olivia,Bennett,Shipping and Receiving,Shipping Lead,Warehouse 1,kmitchell,obennett
+Jamal,Foster,Shipping and Receiving,Shipping Clerk,Warehouse 1,obennett,jfoster
+Ruth,Coleman,Shipping and Receiving,Receiving Clerk,Warehouse 1,obennett,rcoleman
+Paul,Jensen,Billing,Billing Specialist,Warehouse 1,kmitchell,pjensen
